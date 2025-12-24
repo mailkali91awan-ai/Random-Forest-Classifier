@@ -1,14 +1,16 @@
+from pathlib import Path
 import json
 import joblib
-import pandas as pd
 import streamlit as st
-
-st.set_page_config(page_title="Animal Condition Predictor", layout="centered")
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("model/rf_animal_condition.joblib")
-    with open("model/metadata.json", "r") as f:
+    base = Path(__file__).resolve().parent
+    model_path = base / "rf_animal_condition.joblib"
+    meta_path  = base / "metadata.json"
+
+    model = joblib.load(model_path)
+    with open(meta_path, "r") as f:
         meta = json.load(f)
     return model, meta
 
@@ -79,4 +81,5 @@ if uploaded is not None:
         data=out.to_csv(index=False).encode("utf-8"),
         file_name="predictions.csv",
         mime="text/csv",
+
     )
