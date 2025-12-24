@@ -1,4 +1,5 @@
 from pathlib import Path
+import pandas as pd
 import json
 import joblib
 import streamlit as st
@@ -83,3 +84,4 @@ if uploaded is not None:
         mime="text/csv",
 
     )
+
